@@ -1,13 +1,13 @@
+{% assign catalog_hero = section.settings.hero_image | default: images['PA_MODEL_2.png'] %}
 <section class="catalog-hero" aria-label="Shop Flavors hero">
-  {% if section.settings.hero_image != blank %}
-    {{ section.settings.hero_image | image_url: width: 2000 | image_tag: widths: '375, 550, 750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.hero_image.alt }}
+  {% if catalog_hero != blank %}
+    {{ catalog_hero | image_url: width: 2000 | image_tag: widths: '375, 550, 750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: catalog_hero.alt }}
   {% else %}
     <div class="catalog-hero-placeholder" aria-hidden="true">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
   {% endif %}
 </section>
-<section class="page-hero"><div class="container"><p class="eyebrow">THE WHOLE LINEUP</p><h1>SHOP <span class="serif">flavors.</span></h1><p>From fiery heat to classic crunch. Find your favorite flavor or mix a few.</p></div></section>
 <section class="section narrow catalog-shop"><div class="container">
-  <div class="shop-tools"><div><h3>Choose your flavor</h3></div><input type="search" id="shop-search" placeholder="Search snacks" aria-label="Search current flavor"></div>
+  <div class="shop-tools"><div><h3>Choose your flavor</h3></div></div>
   {% assign catalog = section.settings.collection | default: collections.all %}
   <div class="tabs" role="tablist" aria-label="Choose flavor" id="ingredient-tabs">
     {% assign groups = 'Flaming Hot,Adobado,Salt & Lime,Natural' | split: ',' %}
