@@ -1,0 +1,27 @@
+{% liquid
+ assign variant = product.selected_or_first_available_variant
+ assign title_lower = product.title | downcase
+ assign group = 'Other'
+ if title_lower contains 'jicama' or title_lower contains 'jícama'
+ assign group = 'Jícama'
+ elsif title_lower contains 'beet' or title_lower contains 'betabel'
+ assign group = 'Beet'
+ elsif title_lower contains 'banana' or title_lower contains 'plátano' or title_lower contains 'platano'
+ assign group = 'Banana'
+ elsif title_lower contains 'taro'
+ assign group = 'Taro'
+ elsif title_lower contains 'colitaki' or title_lower contains 'cauliflower' or title_lower contains 'coliflor'
+ assign group = 'Colitakis'
+ endif
+ assign flavor = product.title
+ if title_lower contains 'adob'
+ assign flavor = 'Adobado'
+ elsif title_lower contains 'flaming'
+ assign flavor = 'Flaming Hot'
+ elsif title_lower contains 'lime' or title_lower contains 'limón' or title_lower contains 'limon'
+ assign flavor = 'Salt & Lime'
+ elsif title_lower contains 'natural'
+ assign flavor = 'Natural'
+ endif
+%}
+<article class="product-card" data-product="{{ variant.id }}" data-group="{{ group | escape }}" data-price="{{ variant.price }}" data-available="{{ variant.available }}" data-title="{{ product.title | escape }}"><a class="product-media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">{% if product.featured_image %}{{ product.featured_image | image_url: width: 360 | image_tag: loading: 'lazy', alt: product.title }}{% endif %}</a><div class="product-content"><div class="product-meta">{{ group }}{% if variant.weight > 0 %} · {{ variant.weight | weight_with_unit }}{% endif %}</div><h3><a href="{{ product.url }}">{{ flavor | escape }}</a></h3><p>{{ product.description | strip_html | truncate: 90 | escape }}</p><div class="product-purchase"><strong class="price">{{ variant.price | money }}</strong><div class="stepper" role="group" aria-label="{{ product.title | escape }} quantity"><button type="button" data-delta="-1" aria-label="Remove {{ product.title | escape }}" disabled>−</button><output aria-live="polite">0</output><button type="button" data-delta="1" aria-label="Add {{ product.title | escape }}"{% unless variant.available %} disabled{% endunless %}>+</button></div></div>{% unless variant.available %}<small>Sold out</small>{% endunless %}</div></article>

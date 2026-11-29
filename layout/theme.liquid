@@ -1,3 +1,4 @@
+{% assign pa_preview = false %}{% if request.page_type == 'index' or request.page_type == 'collection' or page.handle == 'about-pal-antojo' or page.handle == 'contact' or template.suffix == 'build-a-box' or template.suffix == 'crunchy-deals' %}{% assign pa_preview = true %}{% endif %}
 <!doctype html>
 <html
   {% if request.design_mode %}
@@ -31,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-    {{ 'pal-antojo.css' | asset_url | stylesheet_tag }}
+    {% if pa_preview %}{{ 'pa-storefront.css' | asset_url | stylesheet_tag }}{% else %}{{ 'pal-antojo.css' | asset_url | stylesheet_tag }}{% endif %}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
@@ -40,13 +41,13 @@
     {{ content_for_header }}
   </head>
 
-  <body class="pal-theme page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+  <body class="{% if pa_preview %}pa-preview has-tray{% if template.suffix == 'build' or template.suffix == 'build-a-box' or template.suffix == 'crunchy-deals' %} deals-page{% endif %}{% else %}pal-theme{% endif %} page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
     <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
 
     {% render 'chat-drawer' %}
 
     <div class="page-wrapper">
-      {% render 'pal-header' %}
+      {% if pa_preview %}{% render 'pa-preview-header' %}{% else %}{% render 'pal-header' %}{% endif %}
 
       <script>
         /**
@@ -166,7 +167,7 @@
         {{ content_for_layout }}
       </main>
 
-      {% render 'pal-footer' %}
+      {% if pa_preview %}{% render 'pa-preview-footer' %}{% else %}{% render 'pal-footer' %}{% endif %}
     </div>
 
     {% render 'cart-drawer', render_wrapper: true %}
@@ -177,11 +178,11 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
-    {% render 'floating-social-links',
+    {% unless pa_preview %}{% render 'floating-social-links',
       instagram_url: 'https://www.instagram.com/palantojo_chips/',
       whatsapp_url: 'https://wa.me/19563393012?text=Hi%20Pal%20Antojo!%20I%20have%20a%20question.'
-    %}
+    %}{% endunless %}
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script src="{{ 'pal-antojo.js' | asset_url }}" defer></script>
+    {% if pa_preview %}<div class="bag-tray" aria-label="Shopping bag"><div><strong id="tray-count">{{ cart.item_count }} bags selected</strong><small id="tray-total">{{ cart.total_price | money }}</small></div><a class="button dark" href="{{ routes.cart_url }}">Review bag →</a></div><script src="{{ 'pa-storefront.js' | asset_url }}" defer></script>{% else %}<script src="{{ 'pal-antojo.js' | asset_url }}" defer></script>{% endif %}
   </body>
 </html>
