@@ -121,3 +121,4 @@
   .catalog-shop .tab .count[hidden]{display:none}
 }
 @media(max-width:355px){.catalog-shop .product-content{padding:6px}.catalog-shop .price{font-size:1.05rem}.catalog-shop .product-meta{font-size:.65rem}}
+
