@@ -11,6 +11,7 @@
 .home-favorites{background:#fff8ea}
 .home-categories{background:#f8f0dd}
 .home-box{position:relative;overflow:hidden}
+.home-box h2,.home-box p:not(.eyebrow){color:#000}
 .home-box:after{content:"PA";position:absolute;right:-.12em;bottom:-.4em;font-size:clamp(9rem,26vw,24rem);font-weight:900;line-height:1;color:#ffffff0b;pointer-events:none}
 .home-box .container{position:relative;z-index:1}
 .home-story{background:#fff8ea}
