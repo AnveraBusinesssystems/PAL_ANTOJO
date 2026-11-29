@@ -1,1 +1,22 @@
-<section class="page-hero"><div class="container"><p class="eyebrow">THE WHOLE LINEUP</p><h1>SHOP <span class="serif">flavors.</span></h1><p>Explore one ingredient family at a time. Your selection stays saved when you switch tabs.</p></div></section><section class="section narrow"><div class="container"><div class="shop-tools"><div><h3>Choose your ingredient</h3><p class="muted">Ten flavors across five ingredient families.</p></div><input type="search" id="shop-search" placeholder="Search within category" aria-label="Search current category"></div>{% assign catalog = section.settings.collection | default: collections.all %}<div class="tabs" role="tablist" aria-label="Choose ingredient" id="ingredient-tabs">{% assign groups = 'Jícama,Beet,Banana,Taro,Colitakis' | split: ',' %}{% for group in groups %}<button class="tab" type="button" role="tab" data-group="{{ group }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ group }}<span class="count" hidden></span></button>{% endfor %}</div><div class="product-grid" id="shop-results">{% for product in catalog.products limit: 50 %}{% render 'pa-preview-product', product: product %}{% endfor %}</div><p id="shop-empty" hidden>No flavors match this category.</p></div></section><section class="section feature-band"><div class="container"><h2>Cannot choose one?</h2><p>Build a mix of flavors, your way.</p><a class="button" href="{{ routes.all_products_collection_url }}?view=build">Crunchy Deals →</a></div></section>{% schema %}{"name":"Pal Antojo catalog","settings":[{"type":"collection","id":"collection","label":"Snack collection"}],"presets":[{"name":"Pal Antojo catalog"}]}{% endschema %}
+<section class="catalog-hero" aria-label="Shop Flavors hero">
+  {% if section.settings.hero_image != blank %}
+    {{ section.settings.hero_image | image_url: width: 2000 | image_tag: widths: '375, 550, 750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.hero_image.alt }}
+  {% else %}
+    <div class="catalog-hero-placeholder" aria-hidden="true">{{ 'lifestyle-1' | placeholder_svg_tag }}</div>
+  {% endif %}
+</section>
+<section class="page-hero"><div class="container"><p class="eyebrow">THE WHOLE LINEUP</p><h1>SHOP <span class="serif">flavors.</span></h1><p>From fiery heat to classic crunch. Find your favorite flavor or mix a few.</p></div></section>
+<section class="section narrow catalog-shop"><div class="container">
+  <div class="shop-tools"><div><h3>Choose your flavor</h3></div><input type="search" id="shop-search" placeholder="Search snacks" aria-label="Search current flavor"></div>
+  {% assign catalog = section.settings.collection | default: collections.all %}
+  <div class="tabs" role="tablist" aria-label="Choose flavor" id="ingredient-tabs">
+    {% assign groups = 'Flaming Hot,Adobado,Salt & Lime,Natural' | split: ',' %}
+    {% for group in groups %}
+      <button class="tab" type="button" role="tab" data-group="{{ group | escape }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ group | escape }}{% if group == 'Flaming Hot' %} <span aria-hidden="true">🌶️🌶️</span>{% elsif group == 'Adobado' %} <span aria-hidden="true">🌶️</span>{% endif %}<span class="count" hidden></span></button>
+    {% endfor %}
+  </div>
+  <div class="product-grid" id="shop-results">{% for product in catalog.products limit: 50 %}{% render 'pa-preview-product', product: product, filter_by_flavor: true %}{% endfor %}</div>
+  <p id="shop-empty" hidden>No snacks match this flavor.</p>
+</div></section>
+<section class="section feature-band"><div class="container"><h2>Cannot choose one?</h2><p>Build a mix of flavors, your way.</p><a class="button" href="{{ routes.all_products_collection_url }}?view=build">Crunchy Deals →</a></div></section>
+{% schema %}{"name":"Pal Antojo catalog","settings":[{"type":"collection","id":"collection","label":"Snack collection"},{"type":"image_picker","id":"hero_image","label":"Shop Flavors hero image"}],"presets":[{"name":"Pal Antojo catalog"}]}{% endschema %}
