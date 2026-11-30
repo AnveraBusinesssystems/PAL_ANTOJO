@@ -139,3 +139,7 @@
 @media(min-width:901px){.pa-preview .deals-shop .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
 @media(max-width:355px){.pa-preview .deals-shop .product-card{grid-template-columns:76px minmax(0,1fr)}.pa-preview .deals-shop .product-content{padding:7px}}
 
+
+/* Brand-yellow transitions framing the Crunchy Deals lifestyle image. */
+.pa-preview .deals-lifestyle{background:var(--yellow);padding-block:clamp(14px,3vw,24px);margin:0}
+.pa-preview .deals-lifestyle img{display:block;width:100%;height:auto}
