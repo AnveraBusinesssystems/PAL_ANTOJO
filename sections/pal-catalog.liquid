@@ -18,7 +18,7 @@
   <div class="product-grid" id="shop-results">{% for product in catalog.products limit: 50 %}{% render 'pa-preview-product', product: product, filter_by_flavor: true %}{% endfor %}</div>
   <p id="shop-empty" hidden>No snacks match this flavor.</p>
 </div></section>
-<section class="section feature-band"><div class="container"><h2>Cannot choose one?</h2><p>Build a mix of flavors, your way.</p><a class="button" href="{{ routes.all_products_collection_url }}?view=build">Crunchy Deals →</a></div></section>
+<section class="section feature-band" style="color:var(--forest)"><div class="container"><h2 style="color:var(--forest)">Cannot choose one?</h2><p style="color:var(--forest)">Build a mix of flavors, your way.</p><a class="button" href="{{ routes.all_products_collection_url }}?view=build">Crunchy Deals →</a></div></section>
 {% schema %}{"name":"Pal Antojo catalog","settings":[{"type":"collection","id":"collection","label":"Snack collection"},{"type":"image_picker","id":"hero_image","label":"Shop Flavors hero image"}],"presets":[{"name":"Pal Antojo catalog"}]}{% endschema %}
 
 
