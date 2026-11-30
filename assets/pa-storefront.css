@@ -42,7 +42,7 @@
   .home-favorites .product-grid{grid-template-columns:minmax(0,1fr);gap:12px}
   .home-favorites .product-card{display:grid;grid-template-columns:clamp(88px,33%,160px) minmax(0,1fr);min-height:132px}
   .home-favorites .product-media{position:relative;min-width:0;min-height:0;height:100%;aspect-ratio:auto;border-bottom:0;border-right:var(--border)}
-  .pa-preview .home-favorites .product-media img{object-fit:contain;object-position:center}
+  .pa-preview .home-favorites .product-media img{object-fit:cover;object-position:center}
   .home-favorites .product-content{padding:12px;gap:5px;min-width:0;justify-content:center}
   .home-favorites .product-content h3{font-size:clamp(1rem,4.5vw,1.35rem);line-height:1.12;overflow-wrap:anywhere}
   .home-favorites .product-content p{display:none}
