@@ -12,7 +12,7 @@
   <div class="tabs" role="tablist" aria-label="Choose flavor" id="ingredient-tabs">
     {% assign groups = 'Flaming Hot,Adobado,Salt & Lime,Natural' | split: ',' %}
     {% for group in groups %}
-      <button class="tab" type="button" role="tab" data-group="{{ group | escape }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ group | escape }}{% if group == 'Flaming Hot' %} <span aria-hidden="true">🌶️🌶️</span>{% elsif group == 'Adobado' %} <span aria-hidden="true">🌶️</span>{% endif %}<span class="count" hidden></span></button>
+      <button class="tab" type="button" role="tab" data-group="{{ group | escape }}" aria-selected="{% if forloop.first %}true{% else %}false{% endif %}">{{ group | escape }}{% if group == 'Flaming Hot' %} <span aria-hidden="true">🌶️🌶️</span>{% elsif group == 'Adobado' %} <span aria-hidden="true">🌶️</span>{% endif %}</button>
     {% endfor %}
   </div>
   <div class="product-grid" id="shop-results">{% for product in catalog.products limit: 50 %}{% render 'pa-preview-product', product: product, filter_by_flavor: true %}{% endfor %}</div>
