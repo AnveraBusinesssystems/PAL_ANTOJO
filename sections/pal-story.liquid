@@ -21,11 +21,13 @@
   </div></section>
   {% assign collage_left = section.settings.collage_left_image | default: images['BETABEL_ADOBADO.png'] %}
   {% assign collage_right = section.settings.collage_right_image | default: images['JICAMA_SALT_LINE.png'] %}
-  {% if collage_left != blank or collage_right != blank %}
+  {% assign collage_third = section.settings.collage_third_image | default: images['JICAMA_FLAMING_HOT.png'] %}
+  {% if collage_left != blank or collage_right != blank or collage_third != blank %}
     <section class="section story-collage" aria-label="Pal Antojo product photography">
       <div class="container"><div class="story-collage-wrap">
         {% if collage_left != blank %}<figure class="story-shot story-shot-left">{{ collage_left | image_url: width: 1000 | image_tag: widths: '250, 375, 550, 750, 1000', sizes: '(max-width: 700px) 42vw, 360px', loading: 'lazy', alt: 'Pal Antojo Beet Adobado chips' }}</figure>{% endif %}
         {% if collage_right != blank %}<figure class="story-shot story-shot-right">{{ collage_right | image_url: width: 1000 | image_tag: widths: '250, 375, 550, 750, 1000', sizes: '(max-width: 700px) 42vw, 360px', loading: 'lazy', alt: 'Pal Antojo Jícama Salt & Lime chips' }}</figure>{% endif %}
+        {% if collage_third != blank %}<figure class="story-shot story-shot-third">{{ collage_third | image_url: width: 1000 | image_tag: widths: '250, 375, 550, 750, 1000', sizes: '(max-width: 700px) 42vw, 360px', loading: 'lazy', alt: 'Pal Antojo Jícama Flaming Hot chips' }}</figure>{% endif %}
       </div></div>
     </section>
   {% endif %}
@@ -69,7 +71,7 @@
       "type": "richtext",
       "id": "founder_copy",
       "label": "Founder story",
-      "default": "<p>Growing up Mexican, flavor has always been more than just food to me. It is part of our culture, our traditions, and the moments we share with the people we love.</p><p>As a young Mexican entrepreneur, I wanted to build something that represented where I come from and share the flavors of Mexico with people across the United States.</p><p>That is how Pal Antojo was born: a way to bring bold Mexican-inspired seasonings and unexpected ingredients together in a snack worth sharing.</p>"
+      "default": "<p>Growing up Mexican, flavor has always been part of my culture and the moments I share with the people I love.</p><p>As a young Mexican entrepreneur, I created Pal Antojo to bring a little piece of Mexico to the United States through bold flavors and unexpected ingredients.</p>"
     },
     {
       "type": "text",
@@ -128,6 +130,11 @@
       "type": "image_picker",
       "id": "collage_right_image",
       "label": "Collage image — Jícama Salt & Lime"
+    },
+    {
+      "type": "image_picker",
+      "id": "collage_third_image",
+      "label": "Collage image — Jícama Flaming Hot"
     },
     {
       "type": "text",
