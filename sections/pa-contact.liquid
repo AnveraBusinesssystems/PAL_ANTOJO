@@ -1,1 +1,144 @@
-<section class="page-hero"><div class="container"><p class="eyebrow">SAY HELLO</p><h1>CONTACT <span class="serif">us.</span></h1><p>Questions about flavors, orders, wholesale, or a collaboration? We would love to hear from you.</p></div></section><section class="section"><div class="container"><div class="contact-layout"><div><h2>We are here to help.</h2><p>For order-related questions, include your order number.</p>{% form 'contact' %}{% if form.posted_successfully? %}<p role="status">Thank you for reaching out!</p>{% endif %}{{ form.errors | default_errors }}<p><label for="pa-name">Name</label><input id="pa-name" name="contact[name]" autocomplete="name"></p><p><label for="pa-email">Email</label><input id="pa-email" type="email" name="contact[email]" autocomplete="email" required></p><p><label for="pa-message">Message</label><textarea id="pa-message" name="contact[body]" required></textarea></p><button class="button" type="submit">Send message →</button>{% endform %}</div><div><h3>Find the answer faster</h3>{% for policy in shop.policies %}<p><a href="{{ policy.url }}">{{ policy.title | escape }} →</a></p>{% endfor %}<p><a href="https://www.instagram.com/palantojotx/">Instagram: @palantojotx →</a></p></div></div></div></section>{% schema %}{"name":"Pal Antojo contact","settings":[],"presets":[{"name":"Pal Antojo contact"}]}{% endschema %}
+<div class="pa-contact-page">
+  <section class="contact-intro"><div class="container">
+    <h1>{{ section.settings.intro_first | escape }} <span class="serif">{{ section.settings.intro_second | escape }}</span></h1>
+    <p>{{ section.settings.intro_copy | escape }}</p>
+    <p class="contact-location">{{ section.settings.location | escape }}</p>
+  </div></section>
+  <div class="contact-audiences">
+    <section class="contact-audience contact-customer">
+      <h2>{{ section.settings.customer_first | escape }} <span class="serif">{{ section.settings.customer_second | escape }}</span></h2>
+      <p>{{ section.settings.customer_copy | escape }}</p>
+    </section>
+    <section class="contact-audience contact-wholesale">
+      <h2>{{ section.settings.wholesale_first | escape }} <span class="serif">{{ section.settings.wholesale_second | escape }}</span></h2>
+      <p>{{ section.settings.wholesale_copy | escape }}</p>
+      {% assign business_types = section.settings.wholesale_types | newline_to_br | split: '<br />' %}
+      <ul role="list">{% for business_type in business_types %}{% assign business_type = business_type | strip %}{% if business_type != blank %}<li>{{ business_type | escape }}</li>{% endif %}{% endfor %}</ul>
+      <p>{{ section.settings.wholesale_close | escape }}</p>
+    </section>
+  </div>
+  <section class="contact-form-panel" id="contact-message"><div class="container"><div class="contact-form-wrap">
+    <h2>{{ section.settings.form_first | escape }} <span class="serif">{{ section.settings.form_second | escape }}</span></h2>
+    <p>{{ section.settings.form_intro | escape }}</p>
+    {% form 'contact', id: 'PalContactForm' %}
+      {% if form.posted_successfully? %}<div class="contact-feedback" role="status">Thank you for reaching out! Your message has been sent.</div>{% endif %}
+      {% if form.errors %}<div class="contact-feedback" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+      <div class="contact-form-fields">
+        <div class="contact-field"><label for="pa-name">Full name *</label><input id="pa-name" name="contact[name]" autocomplete="name" placeholder="Your name" value="{{ form.name | default: customer.name | escape }}" required></div>
+        <div class="contact-field"><label for="pa-email">Email address *</label><input id="pa-email" type="email" name="contact[email]" autocomplete="email" placeholder="Your email" value="{{ form.email | default: customer.email | escape }}" required></div>
+        <div class="contact-field contact-field-wide"><label for="pa-reason">Reason for contacting us *</label><select id="pa-reason" name="contact[Reason]" required><option value="" disabled selected>Select a reason</option><option>Customer support</option><option>Wholesale &amp; retail partnerships</option><option>Collaborations</option><option>Other</option></select></div>
+        <div class="contact-field contact-field-wide"><label for="pa-message">Message *</label><textarea id="pa-message" name="contact[body]" placeholder="Tell us how we can help." required>{{ form.body | escape }}</textarea></div>
+      </div>
+      <button class="button" type="submit">{{ section.settings.send_label | escape }} →</button>
+    {% endform %}
+    {% if shop.policies.size > 0 %}<nav class="contact-policy-links" aria-label="Store policies">{% for policy in shop.policies %}<a href="{{ policy.url }}">{{ policy.title | escape }}</a>{% endfor %}</nav>{% endif %}
+  </div></div></section>
+</div>
+{% schema %}
+{
+  "name": "Pal Antojo contact",
+  "settings": [
+    {
+      "type": "text",
+      "id": "intro_first",
+      "label": "Introduction heading",
+      "default": "LET'S"
+    },
+    {
+      "type": "text",
+      "id": "intro_second",
+      "label": "Introduction emphasis",
+      "default": "TALK."
+    },
+    {
+      "type": "textarea",
+      "id": "intro_copy",
+      "label": "Introduction text",
+      "default": "Questions about your order, interested in carrying our products, or just want to say hello? We'd love to hear from you."
+    },
+    {
+      "type": "text",
+      "id": "location",
+      "label": "Location",
+      "default": "BASED IN MCALLEN, TEXAS · SERVING THE USA"
+    },
+    {
+      "type": "text",
+      "id": "customer_first",
+      "label": "Customer heading",
+      "default": "HERE FOR"
+    },
+    {
+      "type": "text",
+      "id": "customer_second",
+      "label": "Customer emphasis",
+      "default": "YOUR CRAVINGS."
+    },
+    {
+      "type": "textarea",
+      "id": "customer_copy",
+      "label": "Customer text",
+      "default": "Have a question about our flavors, your order, shipping or anything else? We're here to help."
+    },
+    {
+      "type": "text",
+      "id": "wholesale_first",
+      "label": "Wholesale heading",
+      "default": "YOUR SHELVES."
+    },
+    {
+      "type": "text",
+      "id": "wholesale_second",
+      "label": "Wholesale emphasis",
+      "default": "OUR CRUNCH."
+    },
+    {
+      "type": "textarea",
+      "id": "wholesale_copy",
+      "label": "Wholesale introduction",
+      "default": "Own a business? Let's work together. We welcome wholesale inquiries from:"
+    },
+    {
+      "type": "textarea",
+      "id": "wholesale_types",
+      "label": "Business types",
+      "default": "Convenience stores\nGrocery stores & supermarkets\nSpecialty markets\nRestaurants & cafés\nDistributors & independent retailers"
+    },
+    {
+      "type": "textarea",
+      "id": "wholesale_close",
+      "label": "Wholesale closing",
+      "default": "Reach out to learn more about our products, wholesale pricing and partnership opportunities."
+    },
+    {
+      "type": "text",
+      "id": "form_first",
+      "label": "Form heading",
+      "default": "GET IN"
+    },
+    {
+      "type": "text",
+      "id": "form_second",
+      "label": "Form emphasis",
+      "default": "TOUCH."
+    },
+    {
+      "type": "textarea",
+      "id": "form_intro",
+      "label": "Form instructions",
+      "default": "Send us a message and we'll be in touch. For order-related questions, please include your order number in your message."
+    },
+    {
+      "type": "text",
+      "id": "send_label",
+      "label": "Submit button",
+      "default": "SEND MESSAGE"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pal Antojo contact"
+    }
+  ]
+}
+{% endschema %}
