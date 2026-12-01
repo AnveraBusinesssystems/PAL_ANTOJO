@@ -234,3 +234,48 @@
  .pa-story-page .story-shot-third{margin-top:calc(-1 * clamp(15px,4vw,28px));margin-left:5%;width:95%}
 }
 
+
+/* Contact — customer and wholesale inquiries, isolated from other pages. */
+.pa-preview .pa-contact-page{background:var(--paper);color:var(--forest)}
+.pa-preview .shopify-section .pa-contact-page .contact-intro{background:var(--paper);color:var(--forest)}
+.pa-contact-page .contact-intro,.pa-contact-page .contact-form-panel{padding:clamp(32px,5vw,68px) 0;border-bottom:var(--border)}
+.pa-contact-page h1,.pa-contact-page h2{color:inherit;line-height:1.04;text-wrap:balance;margin:0 0 16px}
+.pa-contact-page h1{font-size:clamp(3rem,8vw,6rem)}
+.pa-contact-page h2{font-size:clamp(1.9rem,4vw,3.5rem)}
+.pa-contact-page .serif{text-transform:uppercase;color:inherit}
+.pa-contact-page .contact-intro .serif{color:var(--forest)}
+.pa-contact-page p{color:inherit;font-size:clamp(1rem,1.4vw,1.12rem);line-height:1.55;max-width:62ch;margin:0 0 14px}
+.pa-contact-page .contact-location{font-size:.75rem;font-weight:900;letter-spacing:.08em;margin:20px 0 0}
+.pa-contact-page .contact-audiences{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:var(--border)}
+.pa-preview .shopify-section .pa-contact-page .contact-customer{background:var(--yellow);color:var(--forest)}
+.pa-preview .shopify-section .pa-contact-page .contact-wholesale{background:var(--forest);color:var(--paper)}
+.pa-contact-page .contact-audience{min-width:0;padding:clamp(24px,4.5vw,65px)}
+.pa-contact-page .contact-customer{border-right:var(--border)}
+.pa-contact-page .contact-wholesale .serif{color:var(--yellow)}
+.pa-contact-page .contact-wholesale :is(h2,p,li){color:var(--paper)}
+.pa-contact-page .contact-customer :is(h2,p){color:var(--forest)}
+.pa-contact-page .contact-wholesale ul{margin:16px 0 20px;padding-left:1.2em;list-style:disc;line-height:1.65}
+.pa-contact-page .contact-wholesale li::marker{color:var(--yellow)}
+.pa-contact-page .contact-audience p:last-child{margin-bottom:0}
+.pa-preview .shopify-section .pa-contact-page .contact-form-panel{background:var(--paper);color:var(--forest)}
+.pa-contact-page .contact-form-wrap{width:min(100%,760px);margin:0 auto}
+.pa-contact-page .contact-form-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px}
+.pa-contact-page .contact-field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pa-contact-page .contact-field-wide{grid-column:1/-1}
+.pa-contact-page .contact-field label{font-size:.85rem;font-weight:800;color:var(--forest)}
+.pa-preview .pa-contact-page .contact-field :is(input,select,textarea){display:block;width:100%;min-width:0;min-height:48px;padding:12px;border:var(--border);border-radius:0;background:#fff;color:var(--forest);font:inherit;font-size:16px;box-sizing:border-box}
+.pa-contact-page .contact-field textarea{min-height:144px;resize:vertical}
+.pa-contact-page .contact-field :is(input,textarea)::placeholder{color:#626b64;opacity:1}
+.pa-contact-page .contact-form-wrap .button{margin-top:20px}
+.pa-contact-page .contact-feedback{border:var(--border);background:var(--cream);padding:14px;margin-bottom:18px}
+.pa-contact-page .contact-policy-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:28px;padding-top:18px;border-top:1px solid var(--forest)}
+.pa-contact-page .contact-policy-links a{font-size:.85rem;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:700px){
+ .pa-contact-page .contact-intro,.pa-contact-page .contact-form-panel{padding:32px 0}
+ .pa-contact-page .contact-audiences,.pa-contact-page .contact-form-fields{grid-template-columns:minmax(0,1fr)}
+ .pa-contact-page .contact-audience{padding:28px 20px}
+ .pa-contact-page .contact-customer{border-right:0;border-bottom:var(--border)}
+ .pa-contact-page h1{font-size:clamp(2.8rem,12vw,4rem)}
+ .pa-contact-page h2{font-size:clamp(1.9rem,8vw,2.8rem)}
+ .pa-contact-page .contact-form-wrap .button{width:100%}
+}
