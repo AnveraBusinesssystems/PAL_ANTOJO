@@ -187,7 +187,6 @@
  .pa-story-page .story-closing .button-row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
 }
 
-
 /* Our Story contrast: override Horizon's transparent section background rule. */
 .pa-preview .shopify-section .pa-story-page .section{display:block}
 .pa-preview .shopify-section .pa-story-page .story-meaning,
@@ -200,3 +199,4 @@
 .pa-preview .pa-story-page :is(.story-origin,.story-values,.story-founder) :is(h1,h2,h3,p,strong,small){color:var(--forest)}
 .pa-preview .pa-story-page .story-founder h1 .serif{color:var(--forest)}
 .pa-preview .pa-story-page .story-closing .button{color:var(--forest)}
+
