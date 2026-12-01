@@ -1,1 +1,205 @@
-<section class="page-hero"><div class="container"><p class="eyebrow">WHY WE EXIST</p><h1>OUR <span class="serif">story.</span></h1><p>A Mexican-inspired snack brand driven by bold flavor, unexpected ingredients, and a love of the crunch.</p></div></section><section class="section"><div class="container"><div class="story-grid"><article class="story-card"><span class="number">01 / OUR ROOTS</span><h3>Made for antojos</h3><p>Antojo means a craving. The name is a nod to that moment you want something satisfying and full of flavor.</p></article><article class="story-card"><span class="number">02 / THE LINEUP</span><h3>More than one kind of chip</h3><p>Jícama, beet, banana, taro, and cauliflower give us different textures, flavors, and ways to snack.</p></article><article class="story-card"><span class="number">03 / WHAT COMES NEXT</span><h3>Growing from Texas</h3><p>We are building Pal Antojo one product, one customer, and one retail relationship at a time.</p></article></div></div></section><section class="section feature-band"><div class="container"><h2>Try the flavors for yourself.</h2><p>Find your first favorite or build a collection.</p><a class="button" href="{{ routes.all_products_collection_url }}">Shop flavors →</a></div></section>{% schema %}{"name":"Pal Antojo story","settings":[],"presets":[{"name":"Pal Antojo story"}]}{% endschema %}
+{% assign story_image = section.settings.story_image | default: images['PA_MODEL_1.png'] %}
+<div class="pa-story-page">
+  <section class="story-opening" aria-labelledby="pa-story-title">
+    {% if story_image != blank %}
+      <div class="story-photo">{{ story_image | image_url: width: 1600 | image_tag: widths: '375, 550, 750, 1100, 1500, 1600', sizes: '(max-width: 700px) 100vw, 46vw', loading: 'eager', fetchpriority: 'high', alt: story_image.alt }}</div>
+    {% endif %}
+    <div class="story-founder"{% if story_image == blank %} style="grid-column:1/-1"{% endif %}>
+      <p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      <h1 id="pa-story-title"><span class="serif">{{ section.settings.founder_heading_first | escape }}</span> {{ section.settings.founder_heading_second | escape }}</h1>
+      <div>{{ section.settings.founder_copy }}</div>
+      <div class="story-signature"><strong>{{ section.settings.founder_name | escape }}</strong><small>{{ section.settings.founder_role | escape }}</small></div>
+    </div>
+  </section>
+  <section class="section story-meaning"><div class="container story-two-col">
+    <h2>{{ section.settings.meaning_first | escape }} <span class="serif">{{ section.settings.meaning_second | escape }}</span></h2>
+    <div>{{ section.settings.meaning_copy }}</div>
+  </div></section>
+  <section class="section story-origin"><div class="container story-two-col">
+    <h2>{{ section.settings.origin_first | escape }} <span class="serif">{{ section.settings.origin_second | escape }}</span></h2>
+    <div>{{ section.settings.origin_copy }}</div>
+  </div></section>
+  <section class="section story-values"><div class="container">
+    <h2>{{ section.settings.values_first | escape }} <span class="serif">{{ section.settings.values_second | escape }}</span></h2>
+    <ul class="story-values-list" role="list">
+      <li><h3>{{ section.settings.value_1_title | escape }}</h3><p>{{ section.settings.value_1_copy | escape }}</p></li>
+      <li><h3>{{ section.settings.value_2_title | escape }}</h3><p>{{ section.settings.value_2_copy | escape }}</p></li>
+      <li><h3>{{ section.settings.value_3_title | escape }}</h3><p>{{ section.settings.value_3_copy | escape }}</p></li>
+    </ul>
+  </div></section>
+  <section class="section story-closing"><div class="container">
+    <h2>{{ section.settings.closing_first | escape }} <span class="serif">{{ section.settings.closing_second | escape }}</span></h2>
+    <div>{{ section.settings.closing_copy }}</div>
+    <div class="button-row">
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ section.settings.shop_label | escape }} →</a>
+      <a class="button secondary" href="{{ routes.all_products_collection_url }}?view=build">{{ section.settings.deals_label | escape }} →</a>
+    </div>
+  </div></section>
+</div>
+{% schema %}
+{
+  "name": "Pal Antojo story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Opening image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Founder introduction label",
+      "default": "THE STORY BEHIND THE CRUNCH"
+    },
+    {
+      "type": "text",
+      "id": "founder_heading_first",
+      "label": "Founder heading — italic",
+      "default": "MEXICAN ROOTS."
+    },
+    {
+      "type": "text",
+      "id": "founder_heading_second",
+      "label": "Founder heading — bold",
+      "default": "BOLD CRUNCH."
+    },
+    {
+      "type": "richtext",
+      "id": "founder_copy",
+      "label": "Founder story",
+      "default": "<p>Growing up Mexican, flavor has always been more than just food to me. It is part of our culture, our traditions, and the moments we share with the people we love.</p><p>As a young Mexican entrepreneur, I wanted to build something that represented where I come from and share the flavors of Mexico with people across the United States.</p><p>That is how Pal Antojo was born: a way to bring bold Mexican-inspired seasonings and unexpected ingredients together in a snack worth sharing.</p>"
+    },
+    {
+      "type": "text",
+      "id": "founder_name",
+      "label": "Founder name",
+      "default": "New Angel Ramirez"
+    },
+    {
+      "type": "text",
+      "id": "founder_role",
+      "label": "Founder role",
+      "default": "Founder of Pal Antojo"
+    },
+    {
+      "type": "text",
+      "id": "meaning_first",
+      "label": "Meaning heading — bold",
+      "default": "WHAT'S AN"
+    },
+    {
+      "type": "text",
+      "id": "meaning_second",
+      "label": "Meaning heading — italic",
+      "default": "ANTOJO?"
+    },
+    {
+      "type": "richtext",
+      "id": "meaning_copy",
+      "label": "Meaning of antojo",
+      "default": "<p>In Mexico, an antojo is a craving you can't quite ignore. It is that moment when you want something delicious, satisfying, and full of flavor.</p><p>Pal Antojo is our way of bringing that feeling to every bag.</p>"
+    },
+    {
+      "type": "text",
+      "id": "origin_first",
+      "label": "Origin heading — bold",
+      "default": "MEXICAN ROOTS."
+    },
+    {
+      "type": "text",
+      "id": "origin_second",
+      "label": "Origin heading — italic",
+      "default": "TEXAS HOME."
+    },
+    {
+      "type": "richtext",
+      "id": "origin_copy",
+      "label": "Mexico to Texas story",
+      "default": "<p>Inspired by Mexico and based in McAllen, Texas, we are bringing a little piece of our culture to snack lovers across the United States. One bag, one craving, and one new favorite at a time.</p>"
+    },
+    {
+      "type": "text",
+      "id": "values_first",
+      "label": "Values heading — bold",
+      "default": "A DIFFERENT KIND OF"
+    },
+    {
+      "type": "text",
+      "id": "values_second",
+      "label": "Values heading — italic",
+      "default": "CRUNCH."
+    },
+    {
+      "type": "text",
+      "id": "value_1_title",
+      "label": "First value title",
+      "default": "UNEXPECTED INGREDIENTS"
+    },
+    {
+      "type": "textarea",
+      "id": "value_1_copy",
+      "label": "First value text",
+      "default": "Jícama, beet, banana, taro and cauliflower bring a different kind of crunch to your snack routine."
+    },
+    {
+      "type": "text",
+      "id": "value_2_title",
+      "label": "Second value title",
+      "default": "BOLD MEXICAN FLAVORS"
+    },
+    {
+      "type": "textarea",
+      "id": "value_2_copy",
+      "label": "Second value text",
+      "default": "From Adobado and Flaming Hot to Salt & Lime and Natural, there is something for every antojo."
+    },
+    {
+      "type": "text",
+      "id": "value_3_title",
+      "label": "Third value title",
+      "default": "MADE TO BE SHARED"
+    },
+    {
+      "type": "textarea",
+      "id": "value_3_copy",
+      "label": "Third value text",
+      "default": "Good snacks bring people together. Every bag is a chance to discover and share something new."
+    },
+    {
+      "type": "text",
+      "id": "closing_first",
+      "label": "Closing heading — bold",
+      "default": "FROM MY ROOTS TO"
+    },
+    {
+      "type": "text",
+      "id": "closing_second",
+      "label": "Closing heading — italic",
+      "default": "YOUR CRAVINGS."
+    },
+    {
+      "type": "richtext",
+      "id": "closing_copy",
+      "label": "Founder closing message",
+      "default": "<p>Thank you for being part of this journey. I hope you enjoy discovering these flavors as much as I enjoy sharing them. We are only getting started.</p>"
+    },
+    {
+      "type": "text",
+      "id": "shop_label",
+      "label": "Shop button text",
+      "default": "FIND YOUR ANTOJO"
+    },
+    {
+      "type": "text",
+      "id": "deals_label",
+      "label": "Deals button text",
+      "default": "EXPLORE CRUNCHY DEALS"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pal Antojo story"
+    }
+  ]
+}
+{% endschema %}
