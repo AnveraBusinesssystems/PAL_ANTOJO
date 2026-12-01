@@ -19,14 +19,16 @@
     <h2>{{ section.settings.origin_first | escape }} <span class="serif">{{ section.settings.origin_second | escape }}</span></h2>
     <div>{{ section.settings.origin_copy }}</div>
   </div></section>
-  <section class="section story-values"><div class="container">
-    <h2>{{ section.settings.values_first | escape }} <span class="serif">{{ section.settings.values_second | escape }}</span></h2>
-    <ul class="story-values-list" role="list">
-      <li><h3>{{ section.settings.value_1_title | escape }}</h3><p>{{ section.settings.value_1_copy | escape }}</p></li>
-      <li><h3>{{ section.settings.value_2_title | escape }}</h3><p>{{ section.settings.value_2_copy | escape }}</p></li>
-      <li><h3>{{ section.settings.value_3_title | escape }}</h3><p>{{ section.settings.value_3_copy | escape }}</p></li>
-    </ul>
-  </div></section>
+  {% assign collage_left = section.settings.collage_left_image | default: images['BETABEL_ADOBADO.png'] %}
+  {% assign collage_right = section.settings.collage_right_image | default: images['JICAMA_SALT_LINE.png'] %}
+  {% if collage_left != blank or collage_right != blank %}
+    <section class="section story-collage" aria-label="Pal Antojo product photography">
+      <div class="container"><div class="story-collage-wrap">
+        {% if collage_left != blank %}<figure class="story-shot story-shot-left">{{ collage_left | image_url: width: 1000 | image_tag: widths: '250, 375, 550, 750, 1000', sizes: '(max-width: 700px) 42vw, 360px', loading: 'lazy', alt: 'Pal Antojo Beet Adobado chips' }}</figure>{% endif %}
+        {% if collage_right != blank %}<figure class="story-shot story-shot-right">{{ collage_right | image_url: width: 1000 | image_tag: widths: '250, 375, 550, 750, 1000', sizes: '(max-width: 700px) 42vw, 360px', loading: 'lazy', alt: 'Pal Antojo Jícama Salt & Lime chips' }}</figure>{% endif %}
+      </div></div>
+    </section>
+  {% endif %}
   <section class="section story-closing"><div class="container">
     <h2>{{ section.settings.closing_first | escape }} <span class="serif">{{ section.settings.closing_second | escape }}</span></h2>
     <div>{{ section.settings.closing_copy }}</div>
@@ -118,52 +120,14 @@
       "default": "<p>Inspired by Mexico and based in McAllen, Texas, we are bringing a little piece of our culture to snack lovers across the United States. One bag, one craving, and one new favorite at a time.</p>"
     },
     {
-      "type": "text",
-      "id": "values_first",
-      "label": "Values heading — bold",
-      "default": "A DIFFERENT KIND OF"
+      "type": "image_picker",
+      "id": "collage_left_image",
+      "label": "Collage image — Beet Adobado"
     },
     {
-      "type": "text",
-      "id": "values_second",
-      "label": "Values heading — italic",
-      "default": "CRUNCH."
-    },
-    {
-      "type": "text",
-      "id": "value_1_title",
-      "label": "First value title",
-      "default": "UNEXPECTED INGREDIENTS"
-    },
-    {
-      "type": "textarea",
-      "id": "value_1_copy",
-      "label": "First value text",
-      "default": "Jícama, beet, banana, taro and cauliflower bring a different kind of crunch to your snack routine."
-    },
-    {
-      "type": "text",
-      "id": "value_2_title",
-      "label": "Second value title",
-      "default": "BOLD MEXICAN FLAVORS"
-    },
-    {
-      "type": "textarea",
-      "id": "value_2_copy",
-      "label": "Second value text",
-      "default": "From Adobado and Flaming Hot to Salt & Lime and Natural, there is something for every antojo."
-    },
-    {
-      "type": "text",
-      "id": "value_3_title",
-      "label": "Third value title",
-      "default": "MADE TO BE SHARED"
-    },
-    {
-      "type": "textarea",
-      "id": "value_3_copy",
-      "label": "Third value text",
-      "default": "Good snacks bring people together. Every bag is a chance to discover and share something new."
+      "type": "image_picker",
+      "id": "collage_right_image",
+      "label": "Collage image — Jícama Salt & Lime"
     },
     {
       "type": "text",
