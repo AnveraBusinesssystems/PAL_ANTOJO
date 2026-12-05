@@ -10,6 +10,7 @@
 {
   "pa_conversion": {
   "bag": "Shopping bag",
+  "weight": "Net weight",
   "help": "Help & policies",
   "support": "Customer support & wholesale",
   "eligibility": "Reward eligibility is confirmed at checkout.",

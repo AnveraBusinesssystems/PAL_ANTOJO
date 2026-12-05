@@ -307,7 +307,7 @@
               "type": "custom-liquid",
               "name": "t:names.custom_liquid",
               "settings": {
-                "custom_liquid": "{% render 'pa-rewards' %}"
+                "custom_liquid": "{% assign pa_variant = product.selected_or_first_available_variant %}{% if pa_variant.weight > 0 %}<p class=\"pa-product-weight\">{{ 'pa_conversion.weight' | t }}: {{ pa_variant.weight | weight_with_unit }}</p>{% endif %}{% render 'pa-rewards' %}"
               },
               "blocks": {}
             },
