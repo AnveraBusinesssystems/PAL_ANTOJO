@@ -8,6 +8,18 @@
  * ------------------------------------------------------------
  */
 {
+  "pa_conversion": {
+  "bag": "Shopping bag",
+  "help": "Help & policies",
+  "support": "Customer support & wholesale",
+  "eligibility": "Reward eligibility is confirmed at checkout.",
+  "shop": "Shop the flavors",
+  "catalog_intro": "Mix your favorite Mexican-inspired chips. Pick a flavor and build your bag.",
+  "rewards": "Crunchy Deals progress",
+  "shipping": "Free shipping",
+  "remaining": "{{ number }} more bags to the next tier",
+  "top_tier": "Top tier reached — eligibility confirmed at checkout."
+},
   "accessibility": {
     "account": "Account",
     "active_filters": "Active filters:",

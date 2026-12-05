@@ -8,7 +8,7 @@
 {% render 'text-component-shimmer-styles' %}
 {% render 'cart-typography-styles' %}
 
-<div class="cart-totals">
+<div class="cart-totals">{% if cart.item_count > 0 %}{% render 'pa-rewards' %}{% endif %}
   {% # We need to keep this node in place to allow morphing to work properly # %}
   <div class="cart-totals__original-container cart-primary-typography">
     {%- if cart.cart_level_discount_applications.size > 0 -%}
