@@ -4,11 +4,11 @@
   <div class="pa-home-footer__inner">
     <div class="pa-home-footer__brand">
       <a class="pa-home-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
-        {% assign footer_logo = settings.logo | default: images['Pal_antojo.png'] %}
+        {% assign footer_logo = images['PalAntojo_-_1_-_Editado.png'] %}
         {% if footer_logo != blank %}
           {{ footer_logo | image_url: width: 480 | image_tag: widths: '120, 180, 240, 360, 480', sizes: '(max-width: 700px) 128px, 180px', loading: 'lazy', alt: shop.name }}
         {% else %}
-          <img src="{{ 'logo-500.placeholder.svg' | asset_url }}" width="180" height="180" loading="lazy" alt="{{ shop.name | escape }}">
+          <img src="https://cdn.shopify.com/s/files/1/0844/6165/0148/files/PalAntojo_-_1_-_Editado.png?v=1796487636&amp;width=360" width="180" height="180" loading="lazy" alt="{{ shop.name | escape }}">
         {% endif %}
       </a>
       <p class="pa-home-footer__motto">Real Flavor <span>Better Choices.</span></p>
