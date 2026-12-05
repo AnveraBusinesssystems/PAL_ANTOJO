@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-    {% if pa_preview %}{{ 'pa-storefront.css' | asset_url | stylesheet_tag }}{% else %}{{ 'pal-antojo.css' | asset_url | stylesheet_tag }}{% endif %}{{ 'pa-mobile-menu.css' | asset_url | stylesheet_tag }}
+    {% if pa_preview %}{{ 'pa-storefront.css' | asset_url | stylesheet_tag }}{% else %}{{ 'pal-antojo.css' | asset_url | stylesheet_tag }}{% endif %}{{ 'pa-global-header.css' | asset_url | stylesheet_tag }}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
@@ -47,7 +47,7 @@
     {% render 'chat-drawer' %}
 
     <div class="page-wrapper">
-      {% if pa_preview %}{% render 'pa-preview-header' %}{% else %}{% render 'pal-header' %}{% endif %}
+      {% render 'pa-global-header' %}
 
       <script>
         /**

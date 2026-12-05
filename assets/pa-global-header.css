@@ -1,0 +1,47 @@
+/* Global header: homepage design, shared by all storefront pages. */
+.pa-global-announcement,.pa-global-header,#mobile-menu{--pa-header-forest:#113c2d;--pa-header-red:#e84a2a;--pa-header-paper:#fffaf0;--pa-header-yellow:#f7b91f;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;line-height:1.5;color:var(--pa-header-forest)}
+.pa-global-announcement{background:var(--pa-header-forest);color:white;padding:.62rem 1rem;text-align:center;font-size:.68rem;font-weight:800;letter-spacing:.06em}
+.pa-global-header{position:sticky;top:0;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;padding:8px clamp(14px,4vw,54px);border-bottom:2px solid var(--pa-header-forest);background:rgba(248,240,221,.97);backdrop-filter:blur(12px);width:100%;flex-shrink:0}
+.pa-global-header__logo{font-weight:1000;letter-spacing:-.05em;font-size:1.38rem;white-space:nowrap}
+.pa-global-header__nav{display:flex;gap:clamp(12px,2.1vw,32px);align-items:center;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
+.pa-global-header__nav a[aria-current="page"]{border-bottom:3px solid var(--pa-header-red)}
+.pa-global-header__actions{display:flex;gap:8px;align-items:center}
+.pa-global-header a{color:inherit;text-decoration:none}
+.pa-global-header a:hover{text-decoration:underline}
+.pa-global-header a:focus-visible{outline:3px solid #e84a2a;outline-offset:3px}
+@media(max-width:900px){.pa-global-header__nav{gap:9px;font-size:.68rem}}
+@media(max-width:700px){
+ .pa-global-header__nav{display:none}
+ .pa-global-announcement{font-size:.59rem;line-height:1.35;padding:8px 12px;letter-spacing:.045em}
+ .pa-global-header{min-height:62px;padding:7px 14px}
+ .pa-global-header__logo{font-size:1.24rem}
+}
+@media(max-width:355px){.pa-global-header{gap:4px;padding-inline:10px}.pa-global-header__logo{font-size:1.12rem}}
+/* Shared mobile dropdown and bag controls. */
+#mobile-menu{display:none;box-sizing:border-box;box-shadow:none;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#113c2d;background:#f7b91f;border:0;border-bottom:2px solid #113c2d}
+#mobile-menu[hidden]{display:none!important}
+#mobile-menu a{box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;border:0;border-bottom:1px solid #113c2d;padding:13px 3px;min-height:52px;font-family:Arial,Helvetica,sans-serif;font-size:1.15rem;font-weight:900;line-height:1.5;letter-spacing:normal;text-transform:uppercase;color:inherit;text-decoration:none}
+#mobile-menu a:last-child{border-bottom:1px solid #113c2d}
+#mobile-menu a:hover{text-decoration:underline}
+#mobile-menu a:focus-visible,#menu-toggle:focus-visible{outline:3px solid #e84a2a;outline-offset:3px}
+#menu-toggle{box-sizing:border-box;display:none;place-items:center;min-width:44px;width:auto;height:44px;padding:0 10px;background:#fffaf0;color:#113c2d;border:2px solid #113c2d;border-radius:0;font-family:Arial,Helvetica,sans-serif;font-size:.82rem;font-weight:900;line-height:1.5;cursor:pointer;touch-action:manipulation}
+#menu-toggle span{font-size:1.35rem;line-height:1}
+@media(max-width:700px){
+ #menu-toggle{display:grid}
+ #mobile-menu{display:block;position:fixed;left:0;right:0;top:62px;z-index:34;max-height:calc(100dvh - 62px);overflow:auto;padding:10px 18px 22px}
+}
+
+/* One header action design, matching the Privacy Policy bag button. */
+.pa-global-header .pa-header-bag{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:.55rem;flex-shrink:0;min-height:48px;padding:.65rem .9rem;border:2px solid #0b281d;background:#f4b51b;color:#0b281d;box-shadow:4px 4px 0 #0b281d;font-family:"DM Sans",sans-serif;font-size:.78rem;font-weight:800;letter-spacing:.08em;line-height:1;text-decoration:none;white-space:nowrap;cursor:pointer}
+.pa-global-header .pa-header-bag-count{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 4px;border-radius:999px;color:#fff;background:#bd321d;font-size:.75rem;letter-spacing:0;font-weight:800;line-height:1}
+.pa-global-header #menu-toggle{width:44px;min-width:44px;height:44px;padding:0;background:#fffaf0;color:#0b281d;border:2px solid #0b281d;border-radius:0;box-shadow:none;flex-shrink:0}
+#menu-toggle .pa-menu-glyph{display:grid;place-items:center;width:22px;height:22px}
+#menu-toggle .pa-menu-glyph svg{display:block;width:22px;height:22px}
+#menu-toggle .pa-menu-cross,#menu-toggle[aria-expanded=true] .pa-menu-bars{display:none}
+#menu-toggle[aria-expanded=true] .pa-menu-cross{display:block}
+@media(max-width:700px){
+ .pa-global-header .pa-global-header__actions{gap:16px;flex-shrink:0}
+ .pa-global-header .pa-header-bag{font-size:.66rem;padding:.45rem .55rem;gap:.35rem;min-height:48px}
+ .pa-global-header .pa-header-bag-count{min-width:20px;height:20px;font-size:.66rem}
+}
+@media(max-width:355px){.pa-global-header .pa-global-header__actions{gap:10px}}
