@@ -178,10 +178,10 @@
     {% if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add-modal' %}
     {% endif %}
-    {% unless pa_preview %}{% render 'floating-social-links',
+    {% render 'floating-social-links',
       instagram_url: 'https://www.instagram.com/palantojo_chips/',
       whatsapp_url: 'https://wa.me/19563393012?text=Hi%20Pal%20Antojo!%20I%20have%20a%20question.'
-    %}{% endunless %}
+    %}
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     {% if pa_preview %}<div class="bag-tray" aria-label="Shopping bag"><div><strong id="tray-count">{{ cart.item_count }} bags selected</strong><small id="tray-total">{{ cart.total_price | money }}</small></div><a class="button dark" href="{{ routes.cart_url }}">Review bag →</a></div><script src="{{ 'pa-storefront.js' | asset_url }}" defer></script>{% else %}<script src="{{ 'pal-antojo.js' | asset_url }}" defer></script>{% endif %}
     <script src="{{ 'pa-mobile-menu.js' | asset_url }}" defer></script>

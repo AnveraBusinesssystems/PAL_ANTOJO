@@ -47,7 +47,7 @@
     position: fixed;
     right: max(20px, env(safe-area-inset-right));
     bottom: max(20px, env(safe-area-inset-bottom));
-    z-index: var(--layer-sticky);
+    z-index: 31;
     display: flex;
     flex-direction: column;
     gap: 12px;
@@ -58,19 +58,20 @@
     width: 56px;
     height: 56px;
     place-items: center;
-    border: 2px solid var(--ink);
+    border: 2px solid #0b281d;
     border-radius: 50%;
-    color: var(--cream);
-    box-shadow: 4px 4px 0 var(--sun);
+    color: #f4eedc;
+    box-shadow: 4px 4px 0 #f4b51b;
     transition: transform 160ms ease, box-shadow 160ms ease;
   }
 
   .floating-social-links__link--instagram {
-    background: var(--red);
+    background: #bd321d;
+    box-shadow: 4px 4px 0 #0b281d;
   }
 
   .floating-social-links__link--whatsapp {
-    background: var(--ink);
+    background: #0b281d;
   }
 
   .floating-social-links__link svg {
@@ -81,11 +82,26 @@
 
   .floating-social-links__link:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--sun);
+    box-shadow: 6px 6px 0 #f4b51b;
+  }
+
+  .floating-social-links__link--instagram:hover {
+    box-shadow: 6px 6px 0 #0b281d;
+  }
+
+  /* Stay above the existing fixed shopping tray without covering its controls. */
+  .has-tray .floating-social-links {
+    bottom: calc(var(--pa-social-tray-height, 95px) + max(16px, env(safe-area-inset-bottom)));
+  }
+
+  body.modal-open .floating-social-links,
+  body:has(dialog[open]) .floating-social-links {
+    visibility: hidden;
+    pointer-events: none;
   }
 
   .floating-social-links__link:focus-visible {
-    outline: 3px solid var(--cream);
+    outline: 3px solid #bd321d;
     outline-offset: 3px;
   }
 
@@ -104,10 +120,6 @@
       width: 22px;
       height: 22px;
     }
-
-    .floating-social-links__link--instagram {
-      display: none;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -116,3 +128,14 @@
     }
   }
 {% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    const tray = document.querySelector('.bag-tray');
+    if (!tray) return;
+    const update = () => document.body.style.setProperty('--pa-social-tray-height', Math.ceil(tray.getBoundingClientRect().height) + 'px');
+    update();
+    if ('ResizeObserver' in window) new ResizeObserver(update).observe(tray);
+    window.addEventListener('resize', update, { passive: true });
+  })();
+{% endjavascript %}
