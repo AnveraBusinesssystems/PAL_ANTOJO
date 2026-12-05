@@ -46,3 +46,7 @@
  .pa-global-header .pa-header-bag-count{min-width:20px;height:20px;font-size:.66rem}
 }
 @media(max-width:355px){.pa-global-header .pa-global-header__actions{gap:10px}}
+
+/* Center the logo in the available left-hand space, not the full header. */
+.pa-global-header__logo{flex:1 1 0;min-width:0;justify-content:center}
+.pa-global-header__nav,.pa-global-header__actions{flex-shrink:0}
