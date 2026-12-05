@@ -1,9 +1,9 @@
-{% comment %}Homepage-only footer experiment. Other templates retain their existing footer.{% endcomment %}
-{{ 'pa-home-footer.css' | asset_url | stylesheet_tag }}
-<footer class="pa-home-footer">
-  <div class="pa-home-footer__inner">
-    <div class="pa-home-footer__brand">
-      <a class="pa-home-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+{% comment %}Single source of truth for the approved storefront footer.{% endcomment %}
+{{ 'pa-global-footer.css' | asset_url | stylesheet_tag }}
+<footer class="pa-global-footer">
+  <div class="pa-global-footer__inner">
+    <div class="pa-global-footer__brand">
+      <a class="pa-global-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
         {% assign footer_logo = images['PalAntojo_-_1_-_Editado.png'] %}
         {% if footer_logo != blank %}
           {{ footer_logo | image_url: width: 480 | image_tag: widths: '166, 234, 332, 468, 480', sizes: '(max-width: 700px) 239px, 234px', loading: 'lazy', alt: shop.name }}
@@ -11,20 +11,20 @@
           <img src="https://cdn.shopify.com/s/files/1/0844/6165/0148/files/PalAntojo_-_1_-_Editado.png?v=1796487636&amp;width=360" width="180" height="180" loading="lazy" alt="{{ shop.name | escape }}">
         {% endif %}
       </a>
-      <p class="pa-home-footer__motto">Real Flavor <span>Better Choices.</span></p>
+      <p class="pa-global-footer__motto">Real Flavor <span>Better Choices.</span></p>
     </div>
-    <nav class="pa-home-footer__links" aria-label="Footer navigation">
-      <div class="pa-home-footer__group">
+    <nav class="pa-global-footer__links" aria-label="Footer navigation">
+      <div class="pa-global-footer__group">
         <h2>Shop</h2>
         <a href="{{ routes.all_products_collection_url }}">Shop Flavors</a>
         <a href="{{ routes.all_products_collection_url }}?view=build">Crunchy Deals</a>
       </div>
-      <div class="pa-home-footer__group">
+      <div class="pa-global-footer__group">
         <h2>Company</h2>
         <a href="{{ routes.root_url }}pages/about-pal-antojo">Our Story</a>
         <a href="{{ routes.root_url }}pages/contact">Contact Us</a>
       </div>
-      <div class="pa-home-footer__group pa-home-footer__policies">
+      <div class="pa-global-footer__group pa-global-footer__policies">
         <h2>Help &amp; Policies</h2>
         {% for policy in shop.policies %}
           {% if policy != blank %}
@@ -33,9 +33,15 @@
         {% endfor %}
       </div>
     </nav>
-    <div class="pa-home-footer__bottom">
+    <div class="pa-global-footer__bottom">
       <small>© {{ 'now' | date: '%Y' }} Snacks Pal Antojo LLC</small>
 
     </div>
+    {% if password_page %}
+      <div class="pa-global-footer__password-access">
+        <button type="button" class="button-unstyled" on:click="#password-form/showDialog">{{ 'actions.enter_using_password' | t }}</button>
+        <p>{{ 'content.store_owner_link_html' | t: link: '/admin' }}</p>
+      </div>
+    {% endif %}
   </div>
 </footer>

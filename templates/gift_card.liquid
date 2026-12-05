@@ -110,6 +110,7 @@
     {% # theme-check-enable AssetPreload %}
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-palette' -%}
+    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
   </head>
 
   <body class="gift-card">
@@ -211,6 +212,8 @@
         </a>
       </div>
     </main>
+
+    {% render 'pa-global-footer' %}
 
     <div hidden>
       <span id="a11y-new-window-message">{{ 'accessibility.new_window' | t }}</span>
