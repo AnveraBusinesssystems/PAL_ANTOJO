@@ -82,8 +82,7 @@ class CartDrawerComponent extends Component {
    * @param {import('@shopify/events').CartLinesUpdateEvent} event
    */
   #handleCartLinesUpdate = (event) => {
-    const isInlineBagStep = event.target instanceof Element && event.target.closest('.pa-preview .product-card[data-product]');
-    const shouldAutoOpen = !isInlineBagStep && this.hasAttribute('auto-open') && event.action === 'add' && !this.#themeDrawer?.isOpen;
+    const shouldAutoOpen = this.hasAttribute('auto-open') && event.action === 'add' && !this.#themeDrawer?.isOpen;
 
     // When the event originates inside an open MODAL <dialog> (e.g. quick-add),
     // defer the auto-open until that dialog's native `close` fires so its focus

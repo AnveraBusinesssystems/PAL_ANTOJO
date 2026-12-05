@@ -1,4 +1,4 @@
-{% assign pa_preview = false %}{% if request.page_type == 'product' or request.page_type == 'cart' or request.page_type == 'index' or request.page_type == 'collection' or page.handle == 'about-pal-antojo' or page.handle == 'contact' or template.suffix == 'build-a-box' or template.suffix == 'crunchy-deals' %}{% assign pa_preview = true %}{% endif %}
+{% assign pa_preview = false %}{% if request.page_type == 'index' or request.page_type == 'collection' or page.handle == 'about-pal-antojo' or page.handle == 'contact' or template.suffix == 'build-a-box' or template.suffix == 'crunchy-deals' %}{% assign pa_preview = true %}{% endif %}
 <!doctype html>
 <html
   {% if request.design_mode %}
@@ -41,7 +41,7 @@
     {{ content_for_header }}
   </head>
 
-  <body class="{% if pa_preview %}pa-preview{% if cart.item_count > 0 and request.page_type != 'cart' %} has-tray{% endif %}{% if request.page_type == 'product' %} pa-product-page{% elsif request.page_type == 'cart' %} pa-cart-page{% endif %}{% if template.suffix == 'build' or template.suffix == 'build-a-box' or template.suffix == 'crunchy-deals' %} deals-page{% endif %}{% else %}pal-theme{% endif %} page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
+  <body class="{% if pa_preview %}pa-preview has-tray{% if template.suffix == 'build' or template.suffix == 'build-a-box' or template.suffix == 'crunchy-deals' %} deals-page{% endif %}{% else %}pal-theme{% endif %} page-width-{{ settings.page_width }} card-hover-effect-{{ settings.card_hover_effect }}">
     <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_text' | t }}</a>
 
     {% render 'chat-drawer' %}
@@ -183,6 +183,6 @@
       whatsapp_url: 'https://wa.me/19563393012?text=Hi%20Pal%20Antojo!%20I%20have%20a%20question.'
     %}{% endunless %}
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    {% if pa_preview %}<div class="bag-tray" aria-label="{{ 'pa_conversion.bag' | t }}" {% if cart.item_count == 0 or request.page_type == 'cart' %}hidden{% endif %}><div><strong id="tray-count">{% if cart.item_count == 1 %}{{ 'pa_conversion.bag_count_one' | t }}{% else %}{{ 'pa_conversion.bag_count' | t: number: cart.item_count }}{% endif %}</strong><small id="tray-total">{{ cart.total_price | money }}</small><small data-pa-next></small><small class="pa-tray-eligibility">{{ 'pa_conversion.eligibility_short' | t }}</small></div><a class="button dark" href="{{ routes.cart_url }}">{{ 'pa_conversion.review_bag' | t }} <span aria-hidden="true">→</span></a></div>{% capture pa_tier_csv %}{% render 'pa-reward-tiers' %}{% endcapture %}<script type="application/json" id="pa-conversion-copy">{"tiers":{{ pa_tier_csv | strip | split: ',' | json }},"remainingOne":{{ 'pa_conversion.remaining_one' | t: number: '__COUNT__', reward: '__REWARD__' | json }},"remainingMany":{{ 'pa_conversion.remaining_many' | t: number: '__COUNT__', reward: '__REWARD__' | json }},"rewards":[{{ 'pa_conversion.reward_1' | t | json }},{{ 'pa_conversion.reward_2' | t | json }},{{ 'pa_conversion.reward_3' | t | json }}],"top":{{ 'pa_conversion.top_tier' | t | json }},"bagCount":{{ 'pa_conversion.bag_count' | t: number: '__COUNT__' | json }},"bagCountOne":{{ 'pa_conversion.bag_count_one' | t | json }},"headerBag":{{ 'pa_conversion.header_bag' | t: number: '__COUNT__' | json }},"beforeShipping":{{ 'pa_conversion.before_shipping' | t | json }},"menuOpen":{{ 'pa_conversion.menu_open' | t | json }},"menuClose":{{ 'pa_conversion.menu_close' | t | json }},"addedCount":{{ 'pa_conversion.added_count' | t: number: '__COUNT__' | json }},"eligibility":{{ 'pa_conversion.eligibility_short' | t | json }}}</script><script type="module" src="{{ 'pa-storefront.js' | asset_url }}"></script>{% else %}<script src="{{ 'pal-antojo.js' | asset_url }}" defer></script>{% endif %}
+    {% if pa_preview %}<div class="bag-tray" aria-label="Shopping bag"><div><strong id="tray-count">{{ cart.item_count }} bags selected</strong><small id="tray-total">{{ cart.total_price | money }}</small></div><a class="button dark" href="{{ routes.cart_url }}">Review bag →</a></div><script src="{{ 'pa-storefront.js' | asset_url }}" defer></script>{% else %}<script src="{{ 'pal-antojo.js' | asset_url }}" defer></script>{% endif %}
   </body>
 </html>

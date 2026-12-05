@@ -1,5 +1,5 @@
 {% assign catalog_hero = section.settings.hero_image | default: images['PA_MODEL_2.png'] %}
-<section class="catalog-hero" aria-label="{{ 'pa_conversion.shop' | t }}"><div class="pa-catalog-intro"><h1>{{ 'pa_conversion.shop' | t }}</h1><p>{{ 'pa_conversion.catalog_intro' | t }}</p></div>
+<section class="catalog-hero" aria-label="Shop Flavors hero">
   {% if catalog_hero != blank %}
     {{ catalog_hero | image_url: width: 2000 | image_tag: widths: '375, 550, 750, 1100, 1500, 2000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: catalog_hero.alt }}
   {% else %}
