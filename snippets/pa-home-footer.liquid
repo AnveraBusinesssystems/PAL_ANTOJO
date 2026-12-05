@@ -6,7 +6,7 @@
       <a class="pa-home-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
         {% assign footer_logo = images['PalAntojo_-_1_-_Editado.png'] %}
         {% if footer_logo != blank %}
-          {{ footer_logo | image_url: width: 480 | image_tag: widths: '166, 234, 332, 468, 480', sizes: '(max-width: 700px) 200px, 234px', loading: 'lazy', alt: shop.name }}
+          {{ footer_logo | image_url: width: 480 | image_tag: widths: '166, 234, 332, 468, 480', sizes: '(max-width: 700px) 239px, 234px', loading: 'lazy', alt: shop.name }}
         {% else %}
           <img src="https://cdn.shopify.com/s/files/1/0844/6165/0148/files/PalAntojo_-_1_-_Editado.png?v=1796487636&amp;width=360" width="180" height="180" loading="lazy" alt="{{ shop.name | escape }}">
         {% endif %}
