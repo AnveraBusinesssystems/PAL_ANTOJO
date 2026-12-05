@@ -2,7 +2,8 @@
 .pa-global-announcement,.pa-global-header,#mobile-menu{--pa-header-forest:#113c2d;--pa-header-red:#e84a2a;--pa-header-paper:#fffaf0;--pa-header-yellow:#f7b91f;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;line-height:1.5;color:var(--pa-header-forest)}
 .pa-global-announcement{background:var(--pa-header-forest);color:white;padding:.62rem 1rem;text-align:center;font-size:.68rem;font-weight:800;letter-spacing:.06em}
 .pa-global-header{position:sticky;top:0;z-index:35;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:70px;padding:8px clamp(14px,4vw,54px);border-bottom:2px solid var(--pa-header-forest);background:rgba(248,240,221,.97);backdrop-filter:blur(12px);width:100%;flex-shrink:0}
-.pa-global-header__logo{font-weight:1000;letter-spacing:-.05em;font-size:1.38rem;white-space:nowrap}
+.pa-global-header__logo{display:flex;align-items:center;justify-content:flex-start;flex-shrink:0;text-decoration:none}
+.pa-global-header__logo img{display:block;width:54px;height:54px;object-fit:contain}
 .pa-global-header__nav{display:flex;gap:clamp(12px,2.1vw,32px);align-items:center;font-size:.76rem;font-weight:900;text-transform:uppercase;letter-spacing:.02em}
 .pa-global-header__nav a[aria-current="page"]{border-bottom:3px solid var(--pa-header-red)}
 .pa-global-header__actions{display:flex;gap:8px;align-items:center}
@@ -14,9 +15,9 @@
  .pa-global-header__nav{display:none}
  .pa-global-announcement{font-size:.59rem;line-height:1.35;padding:8px 12px;letter-spacing:.045em}
  .pa-global-header{min-height:62px;padding:7px 14px}
- .pa-global-header__logo{font-size:1.24rem}
+ .pa-global-header__logo img{width:44px;height:44px}
 }
-@media(max-width:355px){.pa-global-header{gap:4px;padding-inline:10px}.pa-global-header__logo{font-size:1.12rem}}
+@media(max-width:355px){.pa-global-header{gap:4px;padding-inline:10px}}
 /* Shared mobile dropdown and bag controls. */
 #mobile-menu{display:none;box-sizing:border-box;box-shadow:none;font-family:Arial,Helvetica,sans-serif;font-size:16px;line-height:1.5;color:#113c2d;background:#f7b91f;border:0;border-bottom:2px solid #113c2d}
 #mobile-menu[hidden]{display:none!important}
