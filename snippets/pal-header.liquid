@@ -16,8 +16,8 @@
     <a href="/pages/about-pal-antojo"{% if page.handle == 'about-pal-antojo' %} aria-current="page"{% endif %}>{{ 'pal.navigation.story' | t }}</a>
   </nav>
   <div class="header-actions">
+    {% render 'pa-header-bag' %}
     {% render 'pa-mobile-menu-button' %}
-    <a class="cart-button" href="{{ routes.cart_url }}">{{ 'pal.navigation.bag' | t }} <span id="cart-count">{{ cart.item_count }}</span></a>
   </div>
 </header>
 {% render 'pa-mobile-menu' %}

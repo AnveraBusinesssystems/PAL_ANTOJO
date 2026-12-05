@@ -32,7 +32,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
-    {% if pa_preview %}{{ 'pa-storefront.css' | asset_url | stylesheet_tag }}{% else %}{{ 'pal-antojo.css' | asset_url | stylesheet_tag }}{{ 'pa-mobile-menu.css' | asset_url | stylesheet_tag }}{% endif %}
+    {% if pa_preview %}{{ 'pa-storefront.css' | asset_url | stylesheet_tag }}{% else %}{{ 'pal-antojo.css' | asset_url | stylesheet_tag }}{% endif %}{{ 'pa-mobile-menu.css' | asset_url | stylesheet_tag }}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}
@@ -185,5 +185,6 @@
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     {% if pa_preview %}<div class="bag-tray" aria-label="Shopping bag"><div><strong id="tray-count">{{ cart.item_count }} bags selected</strong><small id="tray-total">{{ cart.total_price | money }}</small></div><a class="button dark" href="{{ routes.cart_url }}">Review bag →</a></div><script src="{{ 'pa-storefront.js' | asset_url }}" defer></script>{% else %}<script src="{{ 'pal-antojo.js' | asset_url }}" defer></script>{% endif %}
     <script src="{{ 'pa-mobile-menu.js' | asset_url }}" defer></script>
+    <script type="module" src="{{ 'pa-header-bag.js' | asset_url }}"></script>
   </body>
 </html>
