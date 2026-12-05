@@ -16,13 +16,8 @@
     <a href="/pages/about-pal-antojo"{% if page.handle == 'about-pal-antojo' %} aria-current="page"{% endif %}>{{ 'pal.navigation.story' | t }}</a>
   </nav>
   <div class="header-actions">
-    <button class="menu-button" id="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span><span></span><b>{{ 'pal.navigation.menu' | t }}</b></button>
+    {% render 'pa-mobile-menu-button' %}
     <a class="cart-button" href="{{ routes.cart_url }}">{{ 'pal.navigation.bag' | t }} <span id="cart-count">{{ cart.item_count }}</span></a>
   </div>
 </header>
-<nav class="mobile-menu" id="mobile-menu" aria-label="{{ 'pal.navigation.mobile' | t }}" hidden>
-  <a href="{{ routes.root_url }}"><span>01</span>{{ 'pal.navigation.home' | t }}</a>
-  <a href="{{ routes.all_products_collection_url }}"><span>02</span>{{ 'pal.navigation.flavors' | t }}</a>
-  <a href="{{ routes.all_products_collection_url }}?view=build"><span>03</span>{{ 'pal.navigation.build' | t }}</a>
-  <a href="/pages/about-pal-antojo"><span>04</span>{{ 'pal.navigation.story' | t }}</a>
-</nav>
+{% render 'pa-mobile-menu' %}

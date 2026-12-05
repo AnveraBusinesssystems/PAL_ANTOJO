@@ -10,8 +10,6 @@ const addBox = document.querySelector('#add-box');
 const builderNote = document.querySelector('#builder-note');
 const cartCount = document.querySelector('#cart-count');
 const toast = document.querySelector('#toast');
-const menuButton = document.querySelector('#menu-button');
-const mobileMenu = document.querySelector('#mobile-menu');
 const surpriseButton = document.querySelector('.surprise-button');
 const hasBuilder = Boolean(stack && progressText && progressBar && boxSizeLabel && addBox && builderNote && pickerItems.length);
 
@@ -23,19 +21,6 @@ function showToast(message) {
   window.clearTimeout(showToast.timer);
   showToast.timer = window.setTimeout(() => toast.classList.remove('is-visible'), 2400);
 }
-
-function closeMenu() {
-  menuButton.setAttribute('aria-expanded', 'false');
-  mobileMenu.hidden = true;
-}
-
-menuButton?.addEventListener('click', () => {
-  const willOpen = menuButton.getAttribute('aria-expanded') !== 'true';
-  menuButton.setAttribute('aria-expanded', String(willOpen));
-  mobileMenu.hidden = !willOpen;
-});
-
-mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeMenu));
 
 function render() {
   if (!hasBuilder) return;
