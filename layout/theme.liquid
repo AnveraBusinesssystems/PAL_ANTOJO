@@ -167,7 +167,7 @@
         {{ content_for_layout }}
       </main>
 
-      {% if pa_preview %}{% render 'pa-preview-footer' %}{% else %}{% render 'pal-footer' %}{% endif %}
+      {% if request.page_type == 'index' %}{% render 'pa-home-footer' %}{% elsif pa_preview %}{% render 'pa-preview-footer' %}{% else %}{% render 'pal-footer' %}{% endif %}
     </div>
 
     {% render 'cart-drawer', render_wrapper: true %}

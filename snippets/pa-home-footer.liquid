@@ -1,0 +1,41 @@
+{% comment %}Homepage-only footer experiment. Other templates retain their existing footer.{% endcomment %}
+{{ 'pa-home-footer.css' | asset_url | stylesheet_tag }}
+<footer class="pa-home-footer">
+  <div class="pa-home-footer__inner">
+    <div class="pa-home-footer__brand">
+      <a class="pa-home-footer__logo" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }}">
+        {% assign footer_logo = settings.logo | default: images['Pal_antojo.png'] %}
+        {% if footer_logo != blank %}
+          {{ footer_logo | image_url: width: 480 | image_tag: widths: '120, 180, 240, 360, 480', sizes: '(max-width: 700px) 128px, 180px', loading: 'lazy', alt: shop.name }}
+        {% else %}
+          <img src="{{ 'logo-500.placeholder.svg' | asset_url }}" width="180" height="180" loading="lazy" alt="{{ shop.name | escape }}">
+        {% endif %}
+      </a>
+      <p class="pa-home-footer__motto">Real Flavor <span>Better Choices.</span></p>
+    </div>
+    <nav class="pa-home-footer__links" aria-label="Footer navigation">
+      <div class="pa-home-footer__group">
+        <h2>Shop</h2>
+        <a href="{{ routes.all_products_collection_url }}">Shop Flavors</a>
+        <a href="{{ routes.all_products_collection_url }}?view=build">Crunchy Deals</a>
+      </div>
+      <div class="pa-home-footer__group">
+        <h2>Company</h2>
+        <a href="{{ routes.root_url }}pages/about-pal-antojo">Our Story</a>
+        <a href="{{ routes.root_url }}pages/contact">Contact Us</a>
+      </div>
+      <div class="pa-home-footer__group pa-home-footer__policies">
+        <h2>Help &amp; Policies</h2>
+        {% for policy in shop.policies %}
+          {% if policy != blank %}
+            <a href="{{ policy.url }}">{{ policy.title | escape }}</a>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </nav>
+    <div class="pa-home-footer__bottom">
+      <small>© {{ 'now' | date: '%Y' }} Pal Antojo</small>
+      <a href="https://www.instagram.com/palantojotx/">Instagram <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</footer>
