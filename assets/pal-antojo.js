@@ -30,7 +30,7 @@ function render() {
   boxSizeLabel.textContent = `${state.size} BAGS`;
   addBox.disabled = selected !== state.size;
   addBox.querySelector('span').textContent = selected === state.size ? 'BOX READY' : `CHOOSE ${state.size - selected} MORE`;
-  addBox.querySelector('[data-add-box-label]').textContent = state.mode === 'variety' ? 'ADD VARIETY BOX · SAVE 15%' : 'ADD BOX · SAVE 10%';
+  addBox.querySelector('[data-add-box-label]').textContent = state.mode === 'variety' ? 'ADD VARIETY BOX' : 'ADD BOX';
   builderNote.textContent = selected === state.size ? 'Perfect. Your box is ready to go.' : `Fill all ${state.size} spots to unlock your box.`;
 
   pickerItems.forEach((item) => {
@@ -116,9 +116,8 @@ document.querySelectorAll('.pal-quick-add-form').forEach((form) => {
     const button = form.querySelector('button[type="submit"]');
     button.disabled = true;
     try {
-      const response = await fetch(`${window.Shopify?.routes?.root || '/'}cart/add.js`, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
-      if (!response.ok) throw new Error('Unable to add this product.');
-      cartCount.textContent = String(Number(cartCount.textContent) + 1);
+      const data = new FormData(form);
+      await window.PalCart.mutate({path:'cart/add.js',data,action:'add',lines:[{merchandiseId:String(data.get('id')),quantity:Number(data.get('quantity'))||1}],source:'pa-legacy-quick-add'});
       showToast('Added to your bag.');
     } catch (error) { showToast(error.message); }
     finally { button.disabled = false; }
@@ -130,11 +129,10 @@ if (addBox) addBox.addEventListener('click', async () => {
   const items = Object.entries(state.quantities).filter(([, quantity]) => quantity > 0).map(([id, quantity]) => ({ id: Number(id), quantity, properties: { 'Box size': `${state.size} bags` } }));
   addBox.disabled = true;
   try {
-    const response = await fetch(`${config.cartAddUrl || '/cart/add'}.js`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ items }) });
-    if (!response.ok) throw new Error('Unable to add this box. Please try again.');
+    await window.PalCart.mutate({path:'cart/add.js',data:{items},action:'add',lines:items.map(item=>({merchandiseId:String(item.id),quantity:item.quantity})),source:'pa-legacy-box'});
     const code = state.mode === 'variety' ? config.varietyCode : config.buildCode;
     const cartUrl = config.cartUrl || '/cart';
-    window.location.assign(`${config.discountUrl || '/discount/'}${code}?redirect=${encodeURIComponent(cartUrl)}`);
+    window.location.assign(code ? `${config.discountUrl || '/discount/'}${encodeURIComponent(code)}?redirect=${encodeURIComponent(cartUrl)}` : cartUrl);
   } catch (error) { showToast(error.message); addBox.disabled = false; }
 });
 
